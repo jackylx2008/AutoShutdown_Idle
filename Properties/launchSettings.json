@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "AutoShutdown_Idle (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "AutoShutdown_Idle (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

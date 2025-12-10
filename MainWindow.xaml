@@ -1,0 +1,92 @@
+<Window
+        x:Class="AutoShutdown_Idle.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:AutoShutdown_Idle"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d">
+
+        <!-- 注意：Window 标签上不能有 Padding 属性 -->
+
+        <Grid Padding="20">
+                <StackPanel Spacing="20"
+                                VerticalAlignment="Top">
+
+                        <TextBlock Text="自动关机助手"
+                                        FontSize="24"
+                                        FontWeight="Bold"
+                                        HorizontalAlignment="Center"/>
+
+                        <!-- 功能区 1: 空闲关机 -->
+                        <Border BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="15">
+                                <StackPanel Spacing="10">
+                                        <TextBlock Text="空闲关机设置"
+                                                        FontWeight="SemiBold"/>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                        Spacing="10">
+                                                <TextBlock Text="当电脑持续空闲"
+                                                                VerticalAlignment="Center"/>
+                                                <TextBox x:Name="IdleThresholdBox"
+                                                                Text="30"
+                                                                Width="80"
+                                                                InputScope="Number"
+                                                                HorizontalContentAlignment="Center"/>
+                                                <TextBlock Text="分钟后自动关机"
+                                                                VerticalAlignment="Center"/>
+                                        </StackPanel>
+
+                                        <TextBlock x:Name="CurrentIdleText"
+                                                        Text="当前已空闲: 0 秒"
+                                                        FontSize="12"
+                                                        Foreground="Gray"/>
+                                </StackPanel>
+                        </Border>
+
+                        <!-- 功能区 2: 定时关机 -->
+                        <Border BorderBrush="{ThemeResource SystemControlForegroundBaseLowBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="8"
+                                        Padding="15">
+                                <StackPanel Spacing="10">
+                                        <ToggleSwitch x:Name="TimeSwitch"
+                                                        Header="启用定时关机"
+                                                        OffContent="已关闭"
+                                                        OnContent="运行中"
+                                                        IsOn="False"
+                                                        Toggled="TimeSwitch_Toggled"/>
+
+                                        <StackPanel Orientation="Horizontal"
+                                                        Spacing="10">
+                                                <ComboBox x:Name="HourComboBox"
+                                                                Header="时"
+                                                                Width="100"
+                                                                IsEnabled="False"
+                                                                IsEditable="True"/>
+                                                <TextBlock Text=":"
+                                                                VerticalAlignment="Bottom"
+                                                                Margin="0,0,0,8"
+                                                                FontSize="20"/>
+                                                <ComboBox x:Name="MinuteComboBox"
+                                                                Header="分"
+                                                                Width="100"
+                                                                IsEnabled="False"
+                                                                IsEditable="True"/>
+                                        </StackPanel>
+                                </StackPanel>
+                        </Border>
+
+                        <!-- 底部状态 -->
+                        <TextBlock x:Name="StatusText"
+                                        Text="系统正常运行中"
+                                        HorizontalAlignment="Center"
+                                        Foreground="Green"
+                                        Margin="0,10,0,0"/>
+
+                </StackPanel>
+        </Grid>
+</Window>
